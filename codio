@@ -1,0 +1,29 @@
+const fs = require('fs');
+
+let files = fs.readdirSync('.');
+
+if (process.argv[2]=== '.guides'){
+  const folderStr = fs.readdirSync(process.argv[2]);
+  console.log(`The folders in the folder ${process.argv[2]}: `);
+  console.log(folderStr);
+  return;
+  
+} else if(process.argv[2] === 'README.md'){
+  const fileStr = fs.readFileSync(process.argv[2], 'utf-8');
+  console.log(fileStr);
+  return
+} else if(process.argv[2] === '.codio'){
+  const fileCon = fs.readFileSync(process.argv[2], 'utf-8');
+  console.log(fileCon);
+  return;
+} else if (process.argv.length === 2){
+
+  console.log("The folder and files in current directory: ")
+  for (let i = 0; i < files.length; i++){
+  console.log(files[i]);
+}
+  return;
+} else if ((process.argv[2] !== '.guides') || (process.argv[2] !== '.codio') 
+|| (process.argv[2] !== '.README.md')){
+  return console.log(`${process.argv[2]} isn't in the current directory list`);
+}
